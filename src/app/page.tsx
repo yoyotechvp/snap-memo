@@ -23,11 +23,6 @@ const HomePage = () => {
   });
   const [isSyncing, setIsSyncing] = useState(false);
 
-  // 加载备忘录
-  useEffect(() => {
-    loadMemos();
-  }, [loadMemos]);
-
   const applyFilters = React.useCallback((memoList: Memo[]) => {
     if (searchQuery) {
       memoService.searchMemos(searchQuery).then(setFilteredMemos);
@@ -43,6 +38,11 @@ const HomePage = () => {
     setMemos(loadedMemos);
     applyFilters(loadedMemos);
   }, [applyFilters]);
+
+  // 加载备忘录
+  useEffect(() => {
+    loadMemos();
+  }, [loadMemos]);
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
