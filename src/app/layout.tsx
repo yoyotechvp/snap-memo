@@ -2,16 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { Suspense } from 'react';
-
-// 动态导入 SessionProvider，只在客户端使用
-const ClientProvider = ({ children }: { children: React.ReactNode }) => {
-  const { SessionProvider } = require('next-auth/react');
-  return (
-    <SessionProvider>
-      {children}
-    </SessionProvider>
-  );
-};
+import ClientProvider from './ClientProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
