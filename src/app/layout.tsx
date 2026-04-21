@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
-import { Suspense } from 'react';
-import ClientProvider from './ClientProvider';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -40,11 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="apple-mobile-web-app-title" content="Snap Memo" />
       </head>
       <body className={inter.className}>
-        <Suspense fallback={null}>
-          <ClientProvider>
-            {children}
-          </ClientProvider>
-        </Suspense>
+        {children}
         <script dangerouslySetInnerHTML={{
           __html: `
             if ('serviceWorker' in navigator) {
